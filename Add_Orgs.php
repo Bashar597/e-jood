@@ -1,5 +1,9 @@
-
 <?php
+  session_start();
+  if (!isset($_SESSION['UserFullName'])) {
+    header('Location: login.html');
+    exit;
+  }
 
   include 'Add_organization.html';
   // MySQL database credentials

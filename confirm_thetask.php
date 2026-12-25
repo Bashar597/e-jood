@@ -1,5 +1,9 @@
 <?php
 session_start();
+if (!isset($_SESSION['UserFullName'])) {
+  header('Location: login.html');
+  exit;
+}
 $itemid = (int) $_GET['itemid'];
 
 
