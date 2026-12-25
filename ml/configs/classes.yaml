@@ -1,0 +1,33 @@
+# The 8 donation categories and the Open Images V7 box labels merged into each.
+# Every label here was checked against Google's official list of 601 box labels.
+# "Water bottle" and "Packaged goods" do not exist there; "Bottle", "Snack" and
+# "Tin can" cover them. The generic "Clothing" label is left out on purpose: its
+# boxes are mostly people, hands and bags. Specific garment labels are cleaner.
+classes:
+  book: [Book]
+  bottle: [Bottle]
+  clothing: [Dress, Jacket, Coat, Shirt, Jeans, Trousers, Shorts, Skirt]
+  electronics: [Mobile phone, Laptop, Tablet computer, Camera, Headphones]
+  food: [Food, Snack, Fast food, Fruit, Vegetable, Bread, Tin can]
+  footwear: [Footwear, Boot, High heels, Sandal]
+  furniture: [Chair, Couch, Table, Coffee table, Chest of drawers, Nightstand]
+  toy: [Toy, Teddy bear, Doll]
+
+# More training photos for a weak spot: on validation, the first ResNet-50 called 3 of
+# 11 drink cans a bottle. They go to data/extra, from photographers who are not in
+# validation or test, so results before and after stay comparable.
+extra_train: {Tin can: 150}
+
+# Photos with any of these are skipped, so a "clothing" crop is a garment and
+# not a portrait.
+person_labels: [Person, Man, Woman, Boy, Girl, Human face]
+
+selection:
+  per_class: 500          # crops per class, one per photo
+  max_per_author: 5       # per class, so one photographer cannot dominate
+  min_side: 0.15          # smallest box side, as a fraction of the photo
+  min_pixels: 64          # smallest box side in pixels, checked after download
+  max_other_overlap: 0.3  # skip a box if another class covers more of it
+  padding: 0.10           # context added around the box
+  split: {train: 0.70, val: 0.15, test: 0.15}
+  seed: 42

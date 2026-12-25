@@ -26,12 +26,13 @@
     
 
     // SQL query to insert data into users table
-    $sql = "INSERT INTO volunteers(volunteer_name, volunteer_region, Email, volunteer_phone) VALUES ('$name', '$address', '$Email', '$phone_num')";
+    $stmt = mysqli_prepare($conn, "INSERT INTO volunteers(volunteer_name, volunteer_region, Email, volunteer_phone) VALUES (?, ?, ?, ?)");
+    mysqli_stmt_bind_param($stmt, "ssss", $name, $address, $Email, $phone_num);
 
-    if (mysqli_query($conn, $sql)) {
+    if (mysqli_stmt_execute($stmt)) {
       echo '<script>alert("The volunteer has been added successfully!")</script>';
     } else {
-      echo "Error: " . $sql . "<br>" . mysqli_error($conn);
+      echo "Error: " . htmlspecialchars(mysqli_stmt_error($stmt));
     }
   //}
 

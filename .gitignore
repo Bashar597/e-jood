@@ -4,3 +4,17 @@ config.php
 
 # Logs & temp
 *.log
+
+# AI item classifier: the data and models are rebuilt by scripts, never committed
+ml/data/
+ml/data_cache/
+ml/runs/
+ml/results/errors_*.jpg
+*.pt
+*.onnx
+*.onnx.data
+*.engine
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+demo/space/

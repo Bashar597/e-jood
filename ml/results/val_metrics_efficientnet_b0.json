@@ -1,0 +1,283 @@
+{
+  "name": "efficientnet_b0",
+  "arch": "efficientnet_b0",
+  "split": "val",
+  "parameters_millions": 4.0,
+  "accuracy": 0.9667,
+  "macro_f1": 0.9666,
+  "count": 600,
+  "per_class": {
+    "book": {
+      "precision": 0.96,
+      "recall": 0.96,
+      "f1": 0.96,
+      "count": 75
+    },
+    "bottle": {
+      "precision": 0.9605,
+      "recall": 0.9733,
+      "f1": 0.9669,
+      "count": 75
+    },
+    "clothing": {
+      "precision": 0.973,
+      "recall": 0.96,
+      "f1": 0.9664,
+      "count": 75
+    },
+    "electronics": {
+      "precision": 1.0,
+      "recall": 0.92,
+      "f1": 0.9583,
+      "count": 75
+    },
+    "food": {
+      "precision": 0.9605,
+      "recall": 0.9733,
+      "f1": 0.9669,
+      "count": 75
+    },
+    "footwear": {
+      "precision": 0.9494,
+      "recall": 1.0,
+      "f1": 0.974,
+      "count": 75
+    },
+    "furniture": {
+      "precision": 0.9494,
+      "recall": 1.0,
+      "f1": 0.974,
+      "count": 75
+    },
+    "toy": {
+      "precision": 0.9861,
+      "recall": 0.9467,
+      "f1": 0.966,
+      "count": 75
+    }
+  },
+  "confusion_matrix": [
+    [
+      72,
+      0,
+      0,
+      0,
+      1,
+      0,
+      2,
+      0
+    ],
+    [
+      1,
+      73,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      1,
+      72,
+      0,
+      1,
+      1,
+      0,
+      0
+    ],
+    [
+      2,
+      0,
+      1,
+      69,
+      0,
+      2,
+      0,
+      1
+    ],
+    [
+      0,
+      2,
+      0,
+      0,
+      73,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      75,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      75,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      1,
+      1,
+      1,
+      71
+    ]
+  ],
+  "mistakes_by_label": {
+    "Book": [
+      3,
+      75
+    ],
+    "Boot": [
+      0,
+      28
+    ],
+    "Bottle": [
+      2,
+      75
+    ],
+    "Bread": [
+      0,
+      11
+    ],
+    "Camera": [
+      2,
+      19
+    ],
+    "Chair": [
+      0,
+      11
+    ],
+    "Chest of drawers": [
+      0,
+      18
+    ],
+    "Coat": [
+      0,
+      13
+    ],
+    "Coffee table": [
+      0,
+      14
+    ],
+    "Couch": [
+      0,
+      9
+    ],
+    "Doll": [
+      0,
+      35
+    ],
+    "Dress": [
+      0,
+      12
+    ],
+    "Fast food": [
+      0,
+      10
+    ],
+    "Food": [
+      0,
+      11
+    ],
+    "Footwear": [
+      0,
+      15
+    ],
+    "Fruit": [
+      0,
+      6
+    ],
+    "Headphones": [
+      2,
+      13
+    ],
+    "High heels": [
+      0,
+      19
+    ],
+    "Jacket": [
+      0,
+      16
+    ],
+    "Jeans": [
+      3,
+      14
+    ],
+    "Laptop": [
+      0,
+      12
+    ],
+    "Mobile phone": [
+      0,
+      18
+    ],
+    "Nightstand": [
+      0,
+      12
+    ],
+    "Sandal": [
+      0,
+      13
+    ],
+    "Shirt": [
+      0,
+      6
+    ],
+    "Shorts": [
+      0,
+      1
+    ],
+    "Skirt": [
+      0,
+      1
+    ],
+    "Snack": [
+      1,
+      13
+    ],
+    "Table": [
+      0,
+      11
+    ],
+    "Tablet computer": [
+      2,
+      13
+    ],
+    "Teddy bear": [
+      1,
+      14
+    ],
+    "Tin can": [
+      1,
+      11
+    ],
+    "Toy": [
+      3,
+      26
+    ],
+    "Trousers": [
+      0,
+      12
+    ],
+    "Vegetable": [
+      0,
+      13
+    ]
+  }
+}

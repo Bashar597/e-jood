@@ -1,0 +1,11 @@
+{
+  "name": "resnet50_more_cans",
+  "arch": "resnet50",
+  "split": "val",
+  "accuracy": {
+    "PyTorch FP32": 0.98,
+    "PyTorch FP16": 0.98,
+    "ONNX Runtime CUDA": 0.98,
+    "TensorRT FP16": 0.98
+  }
+}

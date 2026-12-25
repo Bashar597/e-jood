@@ -18,20 +18,35 @@
     $signup_username = $_POST["Username"];
     $signup_password = $_POST["Password"];
 
-    $sql = "SELECT * FROM login WHERE Username = '$signup_username' AND password = '$signup_password' ";
-    $result = mysqli_query($conn, $sql);
-    if (mysqli_num_rows($result) > 0) {
-      // Retrieve user information from database
-      
-      
-      while($row = mysqli_fetch_assoc($result)) {
-      $_SESSION['user_id'] = $row['Uid'];
-      $_SESSION['username'] = $row['Username'];
-      $_SESSION['UserFullName'] = $row['Fname']." ".$row['Lname'];
-      $_SESSION['phone'] = $row['phone'];
-      $_SESSION['loggedin'] = true;
-      
+    $stmt = mysqli_prepare($conn, "SELECT * FROM login WHERE Username = ?");
+    mysqli_stmt_bind_param($stmt, "s", $signup_username);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
+
+    $user = null;
+    while ($row = mysqli_fetch_assoc($result)) {
+      $hashed = password_get_info($row['password'])['algo'] !== null;
+      if ($hashed ? password_verify($signup_password, $row['password']) : hash_equals($row['password'], $signup_password)) {
+        $user = $row;
+        // Accounts made before passwords were hashed are converted the next time they log in
+        if (!$hashed) {
+          $hash = password_hash($signup_password, PASSWORD_DEFAULT);
+          $stmt = mysqli_prepare($conn, "UPDATE login SET password = ? WHERE Uid = ?");
+          mysqli_stmt_bind_param($stmt, "si", $hash, $row['Uid']);
+          mysqli_stmt_execute($stmt);
+        }
+        break;
       }
+    }
+
+    if ($user) {
+      session_regenerate_id(true);
+      $_SESSION['user_id'] = $user['Uid'];
+      $_SESSION['username'] = $user['Username'];
+      $_SESSION['UserFullName'] = $user['Fname']." ".$user['Lname'];
+      $_SESSION['phone'] = $user['phone'];
+      $_SESSION['loggedin'] = true;
+
       //echo "<script>alert('".$_SESSION['username']."'); window.location.href = '/EJood';</script>";
       header('Location: index.php');
       exit;

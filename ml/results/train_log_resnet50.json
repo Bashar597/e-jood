@@ -1,0 +1,121 @@
+{
+  "settings": {
+    "arch": "resnet50",
+    "head_epochs": 3,
+    "finetune_epochs": 10,
+    "lr": 0.001,
+    "batch_size": 64,
+    "workers": 2,
+    "seed": 42,
+    "device": "cuda",
+    "pretrained": true
+  },
+  "torch": "2.14.1+cu130",
+  "best_val_accuracy": 0.9767,
+  "epochs": [
+    {
+      "epoch": 1,
+      "stage": "head",
+      "train_loss": 1.1592,
+      "train_accuracy": 0.7907,
+      "val_accuracy": 0.9267,
+      "seconds": 21.6
+    },
+    {
+      "epoch": 2,
+      "stage": "head",
+      "train_loss": 0.4358,
+      "train_accuracy": 0.9243,
+      "val_accuracy": 0.935,
+      "seconds": 21.3
+    },
+    {
+      "epoch": 3,
+      "stage": "head",
+      "train_loss": 0.2882,
+      "train_accuracy": 0.9429,
+      "val_accuracy": 0.9483,
+      "seconds": 20.7
+    },
+    {
+      "epoch": 4,
+      "stage": "finetune",
+      "train_loss": 0.1982,
+      "train_accuracy": 0.9393,
+      "val_accuracy": 0.9767,
+      "seconds": 23.0
+    },
+    {
+      "epoch": 5,
+      "stage": "finetune",
+      "train_loss": 0.063,
+      "train_accuracy": 0.9821,
+      "val_accuracy": 0.9667,
+      "seconds": 25.3
+    },
+    {
+      "epoch": 6,
+      "stage": "finetune",
+      "train_loss": 0.0334,
+      "train_accuracy": 0.9904,
+      "val_accuracy": 0.9767,
+      "seconds": 22.5
+    },
+    {
+      "epoch": 7,
+      "stage": "finetune",
+      "train_loss": 0.0227,
+      "train_accuracy": 0.995,
+      "val_accuracy": 0.97,
+      "seconds": 23.7
+    },
+    {
+      "epoch": 8,
+      "stage": "finetune",
+      "train_loss": 0.018,
+      "train_accuracy": 0.9957,
+      "val_accuracy": 0.9767,
+      "seconds": 22.5
+    },
+    {
+      "epoch": 9,
+      "stage": "finetune",
+      "train_loss": 0.0135,
+      "train_accuracy": 0.9979,
+      "val_accuracy": 0.9733,
+      "seconds": 24.2
+    },
+    {
+      "epoch": 10,
+      "stage": "finetune",
+      "train_loss": 0.0121,
+      "train_accuracy": 0.9971,
+      "val_accuracy": 0.9733,
+      "seconds": 22.8
+    },
+    {
+      "epoch": 11,
+      "stage": "finetune",
+      "train_loss": 0.0161,
+      "train_accuracy": 0.9961,
+      "val_accuracy": 0.9767,
+      "seconds": 25.0
+    },
+    {
+      "epoch": 12,
+      "stage": "finetune",
+      "train_loss": 0.0158,
+      "train_accuracy": 0.9957,
+      "val_accuracy": 0.975,
+      "seconds": 23.2
+    },
+    {
+      "epoch": 13,
+      "stage": "finetune",
+      "train_loss": 0.0083,
+      "train_accuracy": 0.9986,
+      "val_accuracy": 0.975,
+      "seconds": 25.3
+    }
+  ]
+}

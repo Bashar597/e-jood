@@ -1,0 +1,26 @@
+{
+  "best": "resnet50_more_cans",
+  "validation": [
+    {
+      "name": "resnet50_more_cans",
+      "arch": "resnet50",
+      "accuracy": 0.98,
+      "macro_f1": 0.98,
+      "parameters_millions": 23.5
+    },
+    {
+      "name": "resnet50",
+      "arch": "resnet50",
+      "accuracy": 0.9767,
+      "macro_f1": 0.9767,
+      "parameters_millions": 23.5
+    },
+    {
+      "name": "efficientnet_b0",
+      "arch": "efficientnet_b0",
+      "accuracy": 0.9667,
+      "macro_f1": 0.9666,
+      "parameters_millions": 4.0
+    }
+  ]
+}

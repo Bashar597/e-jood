@@ -2,7 +2,7 @@
 <?php
 
 
-  include 'add_donor.php';
+  include 'Add_donor.php';
   // MySQL database credentials
   $servername = "localhost";
   $username = "root";
@@ -27,12 +27,13 @@
     
 
     // SQL query to insert data into users table
-    $sql = "INSERT INTO donors(donor_name, address, connact_person, phone_num) VALUES ('$name', '$address', '$connact_person', '$phone_num')";
+    $stmt = mysqli_prepare($conn, "INSERT INTO donors(donor_name, address, connact_person, phone_num) VALUES (?, ?, ?, ?)");
+    mysqli_stmt_bind_param($stmt, "ssss", $name, $address, $connact_person, $phone_num);
 
-    if (mysqli_query($conn, $sql)) {
+    if (mysqli_stmt_execute($stmt)) {
       echo '<script>alert("The Donor has been added successfully!")</script>';  
     } else {
-      echo "Error: " . $sql . "<br>" . mysqli_error($conn);
+      echo "Error: " . htmlspecialchars(mysqli_stmt_error($stmt));
     }
   //}
 

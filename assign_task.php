@@ -1,7 +1,7 @@
 <?php
 session_start(); // start the session
 
-$itemid = $_GET['itemid'];
+$itemid = (int) $_GET['itemid'];
 
 
 // update item status 
@@ -31,9 +31,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
  $Assigned_Voluntteer= $_POST["volunteersddl"];
  $array = explode("#$",$Assigned_Voluntteer);
 
-  $sql = "UPDATE items SET status_id=1, volunteer_ID = ".$array[0]." WHERE item_ID=$itemid";
+  $volunteer_id = (int) $array[0];
+  $stmt = mysqli_prepare($conn, "UPDATE items SET status_id=1, volunteer_ID=? WHERE item_ID=?");
+  mysqli_stmt_bind_param($stmt, "ii", $volunteer_id, $itemid);
 
-  if (mysqli_query($conn, $sql)) {
+  if (mysqli_stmt_execute($stmt)) {
     
          
       // Define the SOAP endpoint and credentials
@@ -91,7 +93,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
       
       
   } else {
-      echo "Error updating record: " . mysqli_error($conn);
+      echo "Error updating record: " . htmlspecialchars(mysqli_stmt_error($stmt));
   }
 
   mysqli_close($conn);
@@ -307,17 +309,11 @@ $result = mysqli_query($conn, $sql);
 
 
                                 // SQL query to insert data into users table
-                                $sql = "Select items.item_ID, items.item_name, items.time_date, items.status_id, login.adress, login.Fname, login.Lname from items INNER JOIN login ON items.donors_ID = login.Uid WHERE items.item_ID=".$itemid;
-
-
-                                if (mysqli_query($conn, $sql)) {
-                                  
-                                } else {
-                                  echo "Error: " . $sql . "<br>" . mysqli_error($conn);
-                                }
-                              //}
-
-                              $result = mysqli_query($conn, $sql);
+                                $sql = "Select items.item_ID, items.item_name, items.time_date, items.status_id, login.adress, login.Fname, login.Lname from items INNER JOIN login ON items.donors_ID = login.Uid WHERE items.item_ID=?";
+                                $stmt = mysqli_prepare($conn, $sql);
+                                mysqli_stmt_bind_param($stmt, "i", $itemid);
+                                mysqli_stmt_execute($stmt);
+                                $result = mysqli_stmt_get_result($stmt);
 
 
 

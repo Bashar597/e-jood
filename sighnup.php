@@ -32,32 +32,23 @@
 
 
 
-    // SQL query to insert data into users table
-    $sql = "INSERT INTO login (Fname,Lname,phone,adress,email,Username,password,Account_type) VALUES ('$signup_firstname', '$signup_lastname', '$signup_phone', '$signup_address', '$signup_email', '$signup_username', '$signup_password','$signup_Accounttype')";
-
-    if(isset($_POST['submit'])) {
-
-        $signup_firstname= $_POST["FirstName"];
-        $signup_lastname = $_POST["lastName"];
-        $signup_phone = $_POST["phonenumber"];
-        $signup_address = $_POST["Address"];
-        $signup_email = $_POST["YourEmail"];
-        $signup_username = $_POST["Username"];
-        $signup_password = $_POST["Password"];
-        $signup_Accounttype = $_POST["Accounttype"];
-
-        if(empty($signup_firstname) || empty($signup_lastname) || empty($signup_phone) || empty($signup_address) || empty($signup_email) || empty($signup_username) || empty($signup_password) || ($signup_Accounttype) == "choose Account type") {
-            echo "<p style='color:red'>Please fill in all fields</p>";
-        } elseif($password != $confirm_password) {
-            echo "<p style='color:red'>Passwords do not match</p>";
-            } else {
-            // add code here to insert the data into the database
-            echo "<p style='color:green'>Signup successful!</p>";
-        }
+    if ($signup_username === '' || $signup_password === '') {
+      die('<script>alert("Please choose a username and a password."); window.location.href = "/EJood/sighnup.html";</script>');
     }
 
+    $stmt = mysqli_prepare($conn, "SELECT Uid FROM login WHERE Username = ?");
+    mysqli_stmt_bind_param($stmt, "s", $signup_username);
+    mysqli_stmt_execute($stmt);
+    if (mysqli_fetch_assoc(mysqli_stmt_get_result($stmt))) {
+      die('<script>alert("This username is taken. Please choose another one."); window.location.href = "/EJood/sighnup.html";</script>');
+    }
 
-    if (mysqli_query($conn, $sql)) {
+    // Only a hash of the password is stored
+    $password_hash = password_hash($signup_password, PASSWORD_DEFAULT);
+    $stmt = mysqli_prepare($conn, "INSERT INTO login (Fname,Lname,phone,adress,email,Username,password,Account_type) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
+    mysqli_stmt_bind_param($stmt, "ssssssss", $signup_firstname, $signup_lastname, $signup_phone, $signup_address, $signup_email, $signup_username, $password_hash, $signup_Accounttype);
+
+    if (mysqli_stmt_execute($stmt)) {
 
       // Invoke SMS web service to the new user's phone number
 
@@ -117,7 +108,7 @@
       //Show Success Message
         echo '<script>alert("You have sugned up successfully!\nClick OK to return to the Login page..."); window.location.href = "/EJood/login.html";</script>';  }
     else {
-        echo "Error: " . $sql . "<br>" . mysqli_error($conn);
+        echo "Error: " . htmlspecialchars(mysqli_stmt_error($stmt));
       }
 
 

@@ -1,0 +1,8 @@
+{
+  "arch": "resnet50",
+  "photos_checked": 32,
+  "fp32_max_difference": 2.86102294921875e-05,
+  "fp32_same_prediction": 1.0,
+  "fp16_max_difference": 0.04378795623779297,
+  "fp16_same_prediction": 1.0
+}

@@ -33,11 +33,11 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
   $quantity = $_POST['Quantity'];
   $comments = $_POST['comments'];
   $phone = $_SESSION['phone'];
-  // prepare the SQL statement with placeholders for the values
-  $sql = "INSERT INTO items (donors_ID, item_name, quantity,comments, status_id ) VALUES ('$donor_id', '$item_name', '$quantity', '$comments',0)";
+  // The values are sent separately from the SQL, so form input can never change the query
+  $stmt = mysqli_prepare($conn, "INSERT INTO items (donors_ID, item_name, quantity, comments, status_id) VALUES (?, ?, ?, ?, 0)");
+  mysqli_stmt_bind_param($stmt, "ssss", $donor_id, $item_name, $quantity, $comments);
 
-
-  if (mysqli_query($conn, $sql)) {
+  if (mysqli_stmt_execute($stmt)) {
    
     // Define the SOAP endpoint and credentials
 $endpoint = "http://api.mtcsms.com/sendsms.asmx";
@@ -93,7 +93,7 @@ echo "<script>console.log('".$status."');</script>";
 //Show success Msg
 echo '<script>alert("Thank you for your donation! \n We will keep you posted once we process your request. \n Press OK to proceed."); window.location.href = "/EJood/index.php";</script>';
   } else {
-    echo "Error: " . $sql . "<br>" . mysqli_error($conn);
+    echo "Error: " . htmlspecialchars(mysqli_stmt_error($stmt));
   }
 
 
@@ -177,13 +177,21 @@ echo '<script>alert("Thank you for your donation! \n We will keep you posted onc
                             <div  class="form-control"> 
                             <?php echo  $_SESSION['UserFullName'] ?>
                             </div><br>
-                            <label for="Items" class="form-label">Type of Items</label>
+                            <label for="photo" class="form-label">Photo of the item (optional)</label>
+                            <input type="file" id="photo" class="form-control" accept="image/*">
+                            <div id="suggestion" class="form-text" role="status">Add a photo and we will suggest the type.</div>
+                            <br>
+                            <label for="item_name" class="form-label">Type of Items</label>
                             <select id="item_name" name="item_name" class="form-select">
-                    
-                              <option selected="" value="water Bottle">water Bottle</elsoption>
+                              <option value="water Bottle" selected>water Bottle</option>
                               <option value="clothes">clothes</option>
                               <option value="Food">Food</option>
-                              <option value="others">others</option>                                                                                                  
+                              <option value="Books">Books</option>
+                              <option value="Electronics">Electronics</option>
+                              <option value="Footwear">Footwear</option>
+                              <option value="Furniture">Furniture</option>
+                              <option value="Toys">Toys</option>
+                              <option value="others">others</option>
                             </select>
                             <br>
                         </div>
@@ -212,10 +220,23 @@ echo '<script>alert("Thank you for your donation! \n We will keep you posted onc
                             <button id="submit_btn" class="btn btn-primary w-100" type="submit" >  Donate </button>
                     </div>
 
-
-               
-
-
-                            
-                            
-                           
+<script>
+  // Ask the AI classifier for the item type. The donor can always change it, and the
+  // form works the same without a photo or when the classifier is not running.
+  document.getElementById('photo').addEventListener('change', async function () {
+    const note = document.getElementById('suggestion');
+    if (!this.files.length) return;
+    note.textContent = 'Looking at your photo...';
+    const body = new FormData();
+    body.append('photo', this.files[0]);
+    try {
+      const reply = await fetch('suggest_category.php', { method: 'POST', body });
+      const result = await reply.json();
+      if (!reply.ok) throw new Error(result.error);
+      document.getElementById('item_name').value = result.category;
+      note.textContent = 'Suggested type: ' + result.category + '. Please change it if it is wrong.';
+    } catch (error) {
+      note.textContent = 'No suggestion for this photo. Please choose the type yourself.';
+    }
+  });
+</script>

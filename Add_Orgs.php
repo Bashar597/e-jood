@@ -27,12 +27,13 @@
     
 
     // SQL query to insert data into users table
-    $sql = "INSERT INTO organizations(organization_name, organization_phone, Email, organization_region,contact_person) VALUES ('$name', '$PHONE_NUMBER', '$email', '$Region','$Contact')";
+    $stmt = mysqli_prepare($conn, "INSERT INTO organizations(organization_name, organization_phone, Email, organization_region,contact_person) VALUES (?, ?, ?, ?, ?)");
+    mysqli_stmt_bind_param($stmt, "sssss", $name, $PHONE_NUMBER, $email, $Region, $Contact);
 
-    if (mysqli_query($conn, $sql)) {
+    if (mysqli_stmt_execute($stmt)) {
       echo '<script>alert("The organization has been added successfully!")</script>';
     } else {
-      echo "Error: " . $sql . "<br>" . mysqli_error($conn);
+      echo "Error: " . htmlspecialchars(mysqli_stmt_error($stmt));
     }
   //}
 

@@ -1,6 +1,10 @@
 
 <?php
 session_start();
+  if (!isset($_SESSION['user_id'])) {
+    header('Location: login.html');
+    exit;
+  }
   include 'sighnup.html';
   // MySQL database credentials
   $servername = "localhost";
@@ -32,15 +36,31 @@ session_start();
 
 
 
-    // SQL query to insert data into users table
     $Uid= $_SESSION['user_id'];
-    $sql = "UPDATE login SET Fname='$signup_firstname', Lname='$signup_lastname', Account_type='$signup_Accounttype', email='$signup_email', phone= '$signup_phone', adress='$signup_address', Username='$signup_username' , password='$signup_password' WHERE Uid='$Uid'";
 
+    $stmt = mysqli_prepare($conn, "SELECT Uid FROM login WHERE Username = ? AND Uid <> ?");
+    mysqli_stmt_bind_param($stmt, "si", $signup_username, $Uid);
+    mysqli_stmt_execute($stmt);
+    if ($signup_username === '' || mysqli_fetch_assoc(mysqli_stmt_get_result($stmt))) {
+      die('<script>alert("This username is not available. Please choose another one."); window.location.href = "My_profile.php";</script>');
+    }
 
-    if (mysqli_query($conn, $sql)) {
+    $stmt = mysqli_prepare($conn, "UPDATE login SET Fname=?, Lname=?, Account_type=?, email=?, phone=?, adress=?, Username=? WHERE Uid=?");
+    mysqli_stmt_bind_param($stmt, "sssssssi", $signup_firstname, $signup_lastname, $signup_Accounttype, $signup_email, $signup_phone, $signup_address, $signup_username, $Uid);
+    $updated = mysqli_stmt_execute($stmt);
+
+    // A blank password field keeps the current password
+    if ($updated && $signup_password !== '') {
+      $password_hash = password_hash($signup_password, PASSWORD_DEFAULT);
+      $stmt = mysqli_prepare($conn, "UPDATE login SET password=? WHERE Uid=?");
+      mysqli_stmt_bind_param($stmt, "si", $password_hash, $Uid);
+      $updated = mysqli_stmt_execute($stmt);
+    }
+
+    if ($updated) {
       echo '<script>alert("Your profile has been updated successfully!"); window.location.href = "My_profile.php";</script>';
     } else {
-        echo "Error updating record: " . mysqli_error($conn);
+        echo "Error updating record: " . htmlspecialchars(mysqli_stmt_error($stmt));
     }
   
     mysqli_close($conn);

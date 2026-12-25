@@ -1,6 +1,6 @@
 <?php
 session_start();
-$itemid = $_GET['itemid'];
+$itemid = (int) $_GET['itemid'];
 
 
 // Get Item_ID URL Parameter 
@@ -45,10 +45,10 @@ $itemid = $_GET['itemid'];
   
 
   // SQL query to insert data into users table
-  $sql = "UPDATE items SET status_id=2 WHERE item_ID=".$itemid;
+  $stmt = mysqli_prepare($conn, "UPDATE items SET status_id=2 WHERE item_ID=?");
+  mysqli_stmt_bind_param($stmt, "i", $itemid);
 
-
-  if (mysqli_query($conn, $sql)) {
+  if (mysqli_stmt_execute($stmt)) {
     //if(isset($_POST['confirm task'])) {
           // Invoke SMS web service to the new user's phone number
               $Assigned_Voluntteer= $_POST["volunteersddl"];
@@ -110,10 +110,8 @@ $itemid = $_GET['itemid'];
           echo '<script>alert("Donation collecting has been confirmed!\nA confirmation message well be sent to donor.");window.location.href = "/EJood/index.php";</script>';
     //}
   } else {
-    echo "Error: " . $sql . "<br>" . mysqli_error($conn);
+    echo "Error: " . htmlspecialchars(mysqli_stmt_error($stmt));
   }
-   
-$result = mysqli_query($conn, $sql); 
 }
 
 
@@ -284,17 +282,11 @@ $result = mysqli_query($conn, $sql);
 
 
                                 
-                                $sql = "Select items.item_ID, items.item_name, items.time_date, items.volunteer_ID, login.adress, login.Fname as Donor_Fname, login.Lname as Donor_Lname, volunteer.Fname as Volunteer_Fname, volunteer.Lname as Volunteer_Lname, volunteer.phone as Volunteer_phone, login.phone as Donor_phone from items INNER JOIN login ON items.donors_ID = login.Uid INNER JOIN login volunteer ON items.volunteer_ID = volunteer.Uid WHERE items.item_ID=".$itemid;
-                              
-
-                                if (mysqli_query($conn, $sql)) {
-                                  
-                                } else {
-                                  echo "Error: " . $sql . "<br>" . mysqli_error($conn);
-                                }
-                              
-
-                              $result = mysqli_query($conn, $sql);
+                                $sql = "Select items.item_ID, items.item_name, items.time_date, items.volunteer_ID, login.adress, login.Fname as Donor_Fname, login.Lname as Donor_Lname, volunteer.Fname as Volunteer_Fname, volunteer.Lname as Volunteer_Lname, volunteer.phone as Volunteer_phone, login.phone as Donor_phone from items INNER JOIN login ON items.donors_ID = login.Uid INNER JOIN login volunteer ON items.volunteer_ID = volunteer.Uid WHERE items.item_ID=?";
+                                $stmt = mysqli_prepare($conn, $sql);
+                                mysqli_stmt_bind_param($stmt, "i", $itemid);
+                                mysqli_stmt_execute($stmt);
+                                $result = mysqli_stmt_get_result($stmt);
 
 
 

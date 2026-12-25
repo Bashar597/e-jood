@@ -29,8 +29,10 @@
     $Uid = $_SESSION['user_id'];
     
 
-    $sql = "SELECT * FROM login WHERE Uid = '$Uid' ";
-    $result = mysqli_query($conn, $sql);
+    $stmt = mysqli_prepare($conn, "SELECT * FROM login WHERE Uid = ?");
+    mysqli_stmt_bind_param($stmt, "i", $Uid);
+    mysqli_stmt_execute($stmt);
+    $result = mysqli_stmt_get_result($stmt);
 
    
 
@@ -121,7 +123,7 @@
                         <label for="FirstName" class="form-label">First Name</label>
                         <p><?php 
                         
-                        echo '<input type="text" name="firstName" class="form-control" id="firstName" required value="'.$row['Fname'].'">'
+                        echo '<input type="text" name="firstName" class="form-control" id="firstName" required value="'.htmlspecialchars($row['Fname']).'">'
                         
                         
                         ?></p>
@@ -133,7 +135,7 @@
                         <label for="lastName" class="form-label">last Name</label>
                         <?php 
                         
-                        echo '<input type="text" name="lastName" class="form-control" id="lastName" required value="'.$row['Lname'].'">'
+                        echo '<input type="text" name="lastName" class="form-control" id="lastName" required value="'.htmlspecialchars($row['Lname']).'">'
                         
                         
                         ?>
@@ -147,7 +149,7 @@
                                 <option value="personal"<?php if($row['Account_type'] == 'personal') echo ' selected'; ?>>personal</option>
                                 <option value="organization"<?php if($row['Account_type'] == 'organization') echo ' selected'; ?>>organization</option>
                                 <option value="employee"<?php if($row['Account_type'] == 'employee') echo ' selected'; ?>>employee</option>
-                                <option value="volunteer"<?php if($row['Account_type'] == 'volunteer') echo ' selected'; ?>>volunteers</option>
+                                <option value="volunteers"<?php if($row['Account_type'] == 'volunteers') echo ' selected'; ?>>volunteers</option>
                                 <option value="goverment"<?php if($row['Account_type'] == 'goverment') echo ' selected'; ?>>goverment</option>
                                 
                             
@@ -156,7 +158,7 @@
                         </div>
                         <div class="col-12">
                             <label for="phonenumber" class="form-label">phone number</label>
-                            <?php  echo '<input  type="text" name="phonenumber" class="form-control" id="phonenumber" required value="'.$row['phone'].'">' ?>
+                            <?php  echo '<input  type="text" name="phonenumber" class="form-control" id="phonenumber" required value="'.htmlspecialchars($row['phone']).'">' ?>
                             <div class="invalid-feedback">Please, enter your phone number!</div>
                         </div>
 
@@ -164,30 +166,30 @@
                         
                         <div class="col-12">
                         <label for="Address" class="form-label"> Address </label>
-                        <?php echo '<input  type="text" name="Address" class="form-control" id="Address" required value="'.$row['adress'].'">' ?>
+                        <?php echo '<input  type="text" name="Address" class="form-control" id="Address" required value="'.htmlspecialchars($row['adress']).'">' ?>
                         <div class="invalid-feedback">1234 Main St</div>
                         </div>
                         <div class="col-12">
                     <label for="YourEmail" class="form-label">Your Email</label>
-                    <?php echo '<input  type="email" name="YourEmail" class="form-control" id="YourEmail" value="'.$row['email'].'">' ?>                   
+                    <?php echo '<input  type="email" name="YourEmail" class="form-control" id="YourEmail" value="'.htmlspecialchars($row['email']).'">' ?>                   
                     <div class="invalid-feedback">Please enter a valid Email adddress!</div>
                         </div>
                         <div class="col-12">
                     <label for="Username" class="form-label">Username</label>
                     <div class="input-group has-validation">
-                    <?php echo '<input  type="text" name="Username" class="form-control" id="Username" value="'.$row['Username'].'">' ?> 
+                    <?php echo '<input  type="text" name="Username" class="form-control" id="Username" value="'.htmlspecialchars($row['Username']).'">' ?> 
                         <div class="invalid-feedback">Please choose a username.</div>
                     </div>
                         </div>
                         <div class="col-12">
                     <label for="Password" class="form-label">Password</label>
-                    <?php echo '<input  type="password" name="Password" class="form-control" id="Password" value="'.$row['password'].'">' ?>
+                    <?php echo '<input  type="password" name="Password" class="form-control" id="Password" placeholder="Leave blank to keep your current password" autocomplete="new-password" onchange="confirmPassword()">' ?>
                     <div class="invalid-feedback">Please enter your password!</div>
                         </div>
                         
                         <div class="col-12">
                             <label for="confirm_password" class="form-label">Confirm Password</label>
-                           <input type="password" name="confirm_password" class="form-control" id="confirm_password" required onchange="confirmPassword()"  style="display:inline; WIDTH:92%">
+                           <input type="password" name="confirm_password" class="form-control" id="confirm_password" onchange="confirmPassword()"  style="display:inline; WIDTH:92%">
                            <img id="warnningpasswordimg" name="warnningpasswordimg" src="assets/img/passwordwarnning.png" alt="Password Confirmation Warnning" style="display:none" >        
                         </div>
                 
@@ -240,7 +242,7 @@
                             }
                             else{
 
-                                if (validatePassword(password) == true){
+                                if (password == "" || validatePassword(password) == true){
                                 document.getElementById("warnningpasswordimg").src="assets/img/ok.png"
                                 document.getElementById("warnningpasswordimg").title="Password is acceptable!"
                                 document.getElementById("warnningpasswordimg").style="display:inline"
